@@ -9,6 +9,7 @@ import dev.fweigel.mobutils.core.client.ui.ModSettingsScreen;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.animal.happyghast.HappyGhast;
@@ -21,7 +22,11 @@ public class HappyGhastScreen extends ModSettingsScreen {
     private static final Identifier IMG_BABY_TIMER_OFF = id("baby_timer_off.png");
 
     public HappyGhastScreen() {
-        super(Component.translatable("happyghastutils.screen.title"));
+        this(null);
+    }
+
+    public HappyGhastScreen(Screen parent) {
+        super(Component.translatable("happyghastutils.screen.title"), parent);
     }
 
     @Override

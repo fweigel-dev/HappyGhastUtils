@@ -5,12 +5,18 @@
   "name": "Happy Ghast Utils",
   "description": "Utilities for happy ghasts: sound volume control and hydration level indicator.",
   "authors": ["fweigel-dev"],
-  "contact": {},
-  "license": "CC0-1.0",
+  "contact": {
+    "homepage": "https://github.com/fweigel-dev/HappyGhastUtils",
+    "sources": "https://github.com/fweigel-dev/HappyGhastUtils",
+    "issues": "https://github.com/fweigel-dev/HappyGhastUtils/issues"
+  },
+  "license": "CC-BY-4.0",
+  "icon": "assets/happyghastutils/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": ["dev.fweigel.happyghastutils.HappyGhastUtils"],
-    "client": ["dev.fweigel.happyghastutils.client.HappyGhastUtilsClient"]
+    "client": ["dev.fweigel.happyghastutils.client.HappyGhastUtilsClient"],
+    "modmenu": ["dev.fweigel.happyghastutils.client.HappyGhastUtilsModMenu"]
   },
   "mixins": [
     {
@@ -23,6 +29,9 @@
     "minecraft": ">=26.3",
     "java": ">=21",
     "fabric-api": "*",
-    "fweigel-util-lib": ">=1.4.0"
+    "fweigel-util-lib": ">=1.7.0"
+  },
+  "suggests": {
+    "modmenu": "*"
   }
 }
