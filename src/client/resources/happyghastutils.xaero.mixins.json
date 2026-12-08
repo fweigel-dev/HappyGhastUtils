@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "package": "dev.fweigel.happyghastutils.client.xaeromixin",
+  "plugin": "dev.fweigel.happyghastutils.client.compat.XaeroMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "XaeroWaypointMenuMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

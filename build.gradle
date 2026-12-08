@@ -21,6 +21,19 @@ repositories {
 		}
 	}
 	maven {
+		name = "BlameJared"
+		url = uri("https://maven.blamejared.com")
+	}
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "Modrinth"
+				url = uri("https://api.modrinth.com/maven")
+			}
+		}
+		filter { includeGroup("maven.modrinth") }
+	}
+	maven {
 		name = "TerraformersMC"
 		url = uri("https://maven.terraformersmc.com/")
 	}
@@ -43,6 +56,12 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
 	implementation "dev.fweigel:fweigel-util-lib:${project.fweigel_util_lib_version}"
+
+	// Map mods are optional. Compile-only, so the mod runs without them. The JourneyMap plugin
+	// is only loaded by JourneyMap, and the Xaero mixin only applies when the World Map is installed.
+	compileOnly "info.journeymap:journeymap-api-fabric:${project.journeymap_api_version}"
+	compileOnly "maven.modrinth:xaeros-world-map:${project.xaero_worldmap_version}"
+	compileOnly "maven.modrinth:xaeros-minimap:${project.xaero_minimap_version}"
 
 	compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 }

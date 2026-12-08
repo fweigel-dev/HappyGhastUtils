@@ -1,26 +1,30 @@
 package dev.fweigel.happyghastutils.client;
 
+import dev.fweigel.mobutils.core.client.sound.SoundVolumes;
+
 public class HappyGhastConfig {
-    private static float ghastVolume = 1.0f;
-    private static float ghastlingVolume = 1.0f;
+    /** Volumes live in the shared fweigel-util-lib table, so SoundUtils and this mod always agree. */
+    public static final String GHAST_VOLUME_KEY = "minecraft:entity.happy_ghast";
+    public static final String GHASTLING_VOLUME_KEY = "minecraft:entity.ghastling";
+
     private static boolean hydrationIndicatorEnabled = true;
     private static boolean babyTimerEnabled = true;
     private static boolean navigationHudEnabled = true;
 
     public static float getGhastVolume() {
-        return ghastVolume;
+        return SoundVolumes.get(GHAST_VOLUME_KEY);
     }
 
     public static void setGhastVolume(float v) {
-        ghastVolume = Math.max(0.0f, Math.min(1.0f, v));
+        SoundVolumes.set(GHAST_VOLUME_KEY, v);
     }
 
     public static float getGhastlingVolume() {
-        return ghastlingVolume;
+        return SoundVolumes.get(GHASTLING_VOLUME_KEY);
     }
 
     public static void setGhastlingVolume(float v) {
-        ghastlingVolume = Math.max(0.0f, Math.min(1.0f, v));
+        SoundVolumes.set(GHASTLING_VOLUME_KEY, v);
     }
 
     public static boolean isHydrationIndicatorEnabled() {
@@ -60,8 +64,6 @@ public class HappyGhastConfig {
     }
 
     public static void reset() {
-        ghastVolume = 1.0f;
-        ghastlingVolume = 1.0f;
         hydrationIndicatorEnabled = true;
         babyTimerEnabled = true;
         navigationHudEnabled = true;

@@ -106,7 +106,7 @@ public final class GhastAutopilot {
 
         float yaw = (float) (Mth.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0f;
         float pitch = (float) -(Mth.atan2(dy, horizontalDist) * (180.0 / Math.PI));
-        pitch = Mth.clamp(pitch, -45.0f, 45.0f);
+        pitch = Math.clamp(pitch, -45.0f, 45.0f);
 
         return new Vec2(pitch, yaw);
     }
@@ -129,7 +129,7 @@ public final class GhastAutopilot {
         // Vertical component
         double vertical = 0;
         if (horizontalDist > 0.5) {
-            vertical = Mth.clamp(dy / horizontalDist, -1.0, 1.0);
+            vertical = Math.clamp(dy / horizontalDist, -1.0, 1.0);
         } else if (Math.abs(dy) > 0.5) {
             vertical = dy > 0 ? 1.0 : -1.0;
         }

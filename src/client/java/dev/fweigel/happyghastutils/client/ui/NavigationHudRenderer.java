@@ -2,7 +2,6 @@ package dev.fweigel.happyghastutils.client.ui;
 
 import dev.fweigel.happyghastutils.client.GhastAutopilot;
 import dev.fweigel.happyghastutils.client.HappyGhastConfig;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -12,7 +11,7 @@ public final class NavigationHudRenderer {
 
     private NavigationHudRenderer() {}
 
-    public static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    public static void render(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         // Note: in 26.2 the GUI-hidden (F1) flag is no longer publicly accessible; Fabric's
         // HudElementRegistry elements are part of the vanilla layered HUD, which is already

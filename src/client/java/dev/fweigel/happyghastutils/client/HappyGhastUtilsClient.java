@@ -6,7 +6,6 @@ import dev.fweigel.happyghastutils.client.render.HydrationIndicatorRenderer;
 import dev.fweigel.happyghastutils.client.ui.HappyGhastScreen;
 import dev.fweigel.happyghastutils.client.ui.NavigationHudRenderer;
 import dev.fweigel.mobutils.core.client.render.BabyTimerRenderer;
-import dev.fweigel.mobutils.core.client.sound.SoundVolumeRegistry;
 import dev.fweigel.mobutils.core.client.util.ConfigKeyHelper;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -24,9 +23,6 @@ public class HappyGhastUtilsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         configKey = ConfigKeyHelper.register(HappyGhastUtils.MOD_ID, "key.happyghastutils.config", InputConstants.KEY_H);
-
-        SoundVolumeRegistry.register("entity.happy_ghast.", HappyGhastConfig::getGhastVolume);
-        SoundVolumeRegistry.register("entity.ghastling.", HappyGhastConfig::getGhastlingVolume);
 
         ClientBabyAgeHandler.register();
 

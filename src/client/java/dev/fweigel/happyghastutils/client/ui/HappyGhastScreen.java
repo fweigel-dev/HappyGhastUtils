@@ -6,7 +6,7 @@ import dev.fweigel.happyghastutils.client.network.ClientBabyAgeHandler;
 import dev.fweigel.mobutils.core.client.ui.ModOptionsList;
 import dev.fweigel.mobutils.core.client.ui.ModOptionsList.CardSpec;
 import dev.fweigel.mobutils.core.client.ui.ModSettingsScreen;
-import net.minecraft.client.gui.components.AbstractSliderButton;
+import dev.fweigel.mobutils.core.client.ui.SoundVolumeSlider;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
@@ -65,27 +65,11 @@ public class HappyGhastScreen extends ModSettingsScreen {
         }
         list.addWide(navButton);
 
-        list.addWide(new AbstractSliderButton(0, 0, BUTTON_WIDTH, BUTTON_HEIGHT,
-                getVolumeLabel(HappyGhastConfig.getGhastVolume()), HappyGhastConfig.getGhastVolume()) {
-            @Override
-            protected void updateMessage() { setMessage(getVolumeLabel((float) this.value)); }
-            @Override
-            protected void applyValue() {
-                HappyGhastConfig.setGhastVolume((float) this.value);
-                HappyGhastStorage.save();
-            }
-        });
-
-        list.addWide(new AbstractSliderButton(0, 0, BUTTON_WIDTH, BUTTON_HEIGHT,
-                getGhastlingVolumeLabel(HappyGhastConfig.getGhastlingVolume()), HappyGhastConfig.getGhastlingVolume()) {
-            @Override
-            protected void updateMessage() { setMessage(getGhastlingVolumeLabel((float) this.value)); }
-            @Override
-            protected void applyValue() {
-                HappyGhastConfig.setGhastlingVolume((float) this.value);
-                HappyGhastStorage.save();
-            }
-        });
+        // Shared with SoundUtils: both mods show and change the same value.
+        list.addWide(new SoundVolumeSlider(0, 0, BUTTON_WIDTH, BUTTON_HEIGHT, HappyGhastConfig.GHAST_VOLUME_KEY,
+                pct -> Component.translatable("happyghastutils.screen.sound_volume", pct)));
+        list.addWide(new SoundVolumeSlider(0, 0, BUTTON_WIDTH, BUTTON_HEIGHT, HappyGhastConfig.GHASTLING_VOLUME_KEY,
+                pct -> Component.translatable("happyghastutils.screen.sound_volume_ghastling", pct)));
     }
 
     private static Identifier id(String path) {
@@ -114,13 +98,4 @@ public class HappyGhastScreen extends ModSettingsScreen {
                 stateText(HappyGhastConfig.isNavigationHudEnabled()));
     }
 
-    private Component getVolumeLabel(float volume) {
-        return Component.translatable("happyghastutils.screen.sound_volume",
-                Math.round(volume * 100) + "%");
-    }
-
-    private Component getGhastlingVolumeLabel(float volume) {
-        return Component.translatable("happyghastutils.screen.sound_volume_ghastling",
-                Math.round(volume * 100) + "%");
-    }
 }

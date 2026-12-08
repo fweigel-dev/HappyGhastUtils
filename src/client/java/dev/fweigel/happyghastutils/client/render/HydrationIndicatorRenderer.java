@@ -3,7 +3,7 @@ package dev.fweigel.happyghastutils.client.render;
 import dev.fweigel.happyghastutils.client.HappyGhastConfig;
 import dev.fweigel.happyghastutils.client.HydrationTracker;
 import dev.fweigel.mobutils.core.client.render.WorldTextRenderer;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.DriedGhastBlock;
@@ -14,7 +14,7 @@ public final class HydrationIndicatorRenderer {
 
     private static final int RENDER_DISTANCE = 16;
 
-    public static void render(LevelRenderContext context) {
+    public static void render(LevelSubmitContext context) {
         if (!HappyGhastConfig.isHydrationIndicatorEnabled()) return;
 
         Minecraft mc = Minecraft.getInstance();

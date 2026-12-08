@@ -16,22 +16,30 @@
   "entrypoints": {
     "main": ["dev.fweigel.happyghastutils.HappyGhastUtils"],
     "client": ["dev.fweigel.happyghastutils.client.HappyGhastUtilsClient"],
-    "modmenu": ["dev.fweigel.happyghastutils.client.HappyGhastUtilsModMenu"]
+    "modmenu": ["dev.fweigel.happyghastutils.client.HappyGhastUtilsModMenu"],
+    "journeymap": ["dev.fweigel.happyghastutils.client.compat.HappyGhastJourneyMapPlugin"]
   },
   "mixins": [
     {
       "config": "happyghastutils.client.mixins.json",
       "environment": "client"
+    },
+    {
+      "config": "happyghastutils.xaero.mixins.json",
+      "environment": "client"
     }
   ],
   "depends": {
-    "fabricloader": ">=0.19.5",
-    "minecraft": ">=26.3",
+    "fabricloader": ">=0.20.1",
+    "minecraft": ">=26.4",
     "java": ">=21",
     "fabric-api": "*",
-    "fweigel-util-lib": ">=1.7.0"
+    "fweigel-util-lib": ">=1.8.0"
   },
   "suggests": {
+    "journeymap": "*",
+    "xaerominimap": "*",
+    "xaeroworldmap": "*",
     "modmenu": "*"
   }
 }
